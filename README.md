@@ -78,7 +78,9 @@ and only needed to join the reviewer pool.
 pr-approver approve 'repo-name#123'
 ```
 
-Pass `--head <full-sha>` to pin a commit and `--json` for machine-readable output.
+By default, the CLI and the `confirm-pr` skill request approval for the current
+PR head when the server processes the request. To pin a specific commit
+manually, pass `--head <full-sha>`. Use `--json` for machine-readable output.
 If the connection drops, run `pr-approver status <request-id> --json` and check
 GitHub before retrying. The bot posts a summary in Slack under its own name.
 
