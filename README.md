@@ -65,9 +65,14 @@ npx skills add mikhail-fedosenko/pr-approver --skill confirm-pr --global
 
 Ask your agent to request an approval for a PR. The
 [confirm-pr skill](skills/confirm-pr/SKILL.md) checks existing reviews, uses the
-CLI and verifies the result on GitHub. If the CLI is missing, the skill can
-use Slack MCP in the team’s designated channel. This posts from your Slack
-account and can generate thread notifications.
+CLI and verifies the result on GitHub. Give it a PR link or ask about the
+current branch. The agent can identify the repository from Git and GitHub.
+
+With the CLI installed, the skill never uses Slack MCP, even if sign-in or a
+request fails. If the CLI is missing, the skill can post from your Slack
+account using Slack MCP. It uses a configured channel or looks for a unique
+private `#pr-approver` channel. If it cannot identify the destination, it asks
+for the channel link. Slack may send you thread notifications on this path.
 
 ## Request an approval
 
