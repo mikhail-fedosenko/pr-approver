@@ -1,76 +1,73 @@
 # PR Approver
 
 Request a GitHub pull request approval from your terminal or coding agent.
-This repository distributes the **confirm-pr** agent skill and CLI binaries for
-macOS and Linux on amd64 and arm64.
+PR Approver selects an eligible reviewer, submits the review under that
+reviewer’s GitHub account and posts the result in Slack.
 
-Downloads are public. Requesting approvals requires a supported GitHub repository
-and membership in the team's private Slack channel. The service selects a
-connected reviewer and submits the GitHub approval under that account.
-
-## Install the skill
-
-Run the following command and select your agent in the installer.
-
-```sh
-npx skills add mikhail-fedosenko/pr-approver --skill confirm-pr --global
-```
-
-The [skill](skills/confirm-pr/SKILL.md) checks the current commit and existing
-reviews. When the CLI is missing, it can use Slack MCP in the team's designated
-channel. This posts from your account and can generate thread notifications.
+The CLI and skill are public. To request an approval, you need a supported
+repository and membership in your team’s private Slack channel.
 
 ## Install the CLI
 
-Check [Releases](https://github.com/mikhail-fedosenko/pr-approver/releases)
-for available builds. Until the first release is published, use the Slack
-fallback. Once a stable release is available, the following commands download
-the matching binary and verify its SHA-256 checksum. They require GitHub CLI
-and a standard macOS or Linux shell.
+Install the latest release on macOS or Linux (amd64 or arm64).
 
 ```sh
-(
-  set -eu
-  repo=mikhail-fedosenko/pr-approver
-  tag=$(gh release view -R "$repo" --json tagName --jq .tagName)
-  case "$(uname -s)" in
-    Darwin) os=darwin ;;
-    Linux) os=linux ;;
-    *) exit 1 ;;
-  esac
-  case "$(uname -m)" in
-    arm64|aarch64) arch=arm64 ;;
-    x86_64) arch=amd64 ;;
-    *) exit 1 ;;
-  esac
-  asset="pr-approver-$os-$arch"
-  dir=$(mktemp -d)
-  trap 'rm -rf "$dir"' EXIT
-  cd "$dir"
-  gh release download "$tag" -R "$repo" -p "$asset" -p SHA256SUMS
-  grep "  $asset$" SHA256SUMS > selected.sha256
-  if command -v sha256sum >/dev/null; then
-    sha256sum -c selected.sha256
-  else
-    shasum -a 256 -c selected.sha256
-  fi
-  mkdir -p "$HOME/.local/bin"
-  install -m 755 "$asset" "$HOME/.local/bin/pr-approver"
-)
+curl -fsSL https://raw.githubusercontent.com/mikhail-fedosenko/pr-approver/main/install.sh | sh
 ```
 
-Add `$HOME/.local/bin` to your PATH, then sign in.
+The [installer](install.sh) downloads the matching binary from the
+[latest release](https://github.com/mikhail-fedosenko/pr-approver/releases/latest),
+checks it against `SHA256SUMS` and installs it in `~/.local/bin`. Run the same
+command to update. It uses `curl` and either `sha256sum` or `shasum`.
+
+If needed, add the install directory to your shell profile.
 
 ```sh
 export PATH="$HOME/.local/bin:$PATH"
+```
+
+### Sign in
+
+```sh
 pr-approver version
 pr-approver login
 pr-approver whoami
 ```
 
-Open the printed URL in a trusted browser and enter the code from your own
-terminal. The browser can run on a different device. A GitHub token is optional
-and only needed to join the reviewer pool.
+Open the printed URL in a trusted browser, sign in with Slack and enter the
+code from your own terminal within 10 minutes. You can use a browser on
+another device, including when working over SSH. You only need a GitHub token
+if you choose to join the reviewer pool.
+
+### Install a specific version
+
+Download the script first to review it or choose a specific release.
+This example installs [v0.1.0](https://github.com/mikhail-fedosenko/pr-approver/releases/tag/v0.1.0)
+in `~/.local/bin`. Set `PR_APPROVER_INSTALL_DIR` to another absolute path to change the destination.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/mikhail-fedosenko/pr-approver/main/install.sh -o install.sh
+PR_APPROVER_INSTALL_DIR="$HOME/.local/bin" sh install.sh v0.1.0
+```
+
+You can also download the binaries and checksums directly from
+[GitHub Releases](https://github.com/mikhail-fedosenko/pr-approver/releases).
+Choose `darwin` for macOS or `linux` for Linux, and `arm64` for Apple silicon
+or 64-bit ARM, or `amd64` for Intel and AMD x86-64.
+
+## Install the skill
+
+Run the following command and select your coding agent in the installer.
+
+```sh
+npx skills add mikhail-fedosenko/pr-approver --skill confirm-pr --global
+```
+
+Ask your agent to request an approval for a PR. The
+[confirm-pr skill](skills/confirm-pr/SKILL.md) checks existing reviews, uses the
+CLI and verifies the result on GitHub. If the CLI is missing, the skill can
+use Slack MCP in the team’s designated channel. This posts from your Slack
+account and can generate thread notifications.
 
 ## Request an approval
 
@@ -78,13 +75,19 @@ and only needed to join the reviewer pool.
 pr-approver approve 'repo-name#123'
 ```
 
-By default, the CLI and the `confirm-pr` skill request approval for the current
-PR head when the server processes the request. To pin a specific commit
-manually, pass `--head <full-sha>`. Use `--json` for machine-readable output.
-If the connection drops, run `pr-approver status <request-id> --json` and check
-GitHub before retrying. The bot posts a summary in Slack under its own name.
+You can also pass the full GitHub PR URL. The CLI and the skill request
+approval for the current PR head when the server processes the request.
+To pin a commit manually, pass `--head <full-sha>`. Use `--json` for
+machine-readable output.
 
-Use `pr-approver account` to manage devices, `pr-approver github connect` to
-connect or rotate a reviewer token in the browser, and `pr-approver logout`
-to revoke the current device. Joining the reviewer pool allows other channel
-members to request approvals under your GitHub identity.
+For each new approval, the bot posts the requester, reviewer and commit
+under its own name in Slack. If the connection drops, run
+`pr-approver status <request-id> --json` and check GitHub before retrying.
+
+## Manage access
+
+- `pr-approver account` prints a link to manage your devices.
+- `pr-approver logout` revokes this device.
+- `pr-approver github connect` prints a link to connect or replace a reviewer
+  token in the browser. Joining the reviewer pool lets other channel members
+  request approvals under your GitHub identity.
