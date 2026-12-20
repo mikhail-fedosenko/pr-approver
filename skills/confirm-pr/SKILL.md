@@ -1,6 +1,6 @@
 ---
 name: confirm-pr
-description: 'Request a GitHub pull request approval for instructions like "approve that PR", "подтверди ПР" or "подтверди PR". Also use when an explicitly requested merge needs a missing approval. Exclude code review alone and quoted examples.'
+description: 'Request a GitHub pull request approval for instructions like "approve PR", "approve <PR URL> "подтверди ПР" or "подтверди PR". Also use when an explicitly requested merge needs a missing approval. Exclude code review alone and quoted examples.'
 ---
 
 # Confirm a pull request
