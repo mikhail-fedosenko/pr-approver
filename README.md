@@ -49,10 +49,10 @@ Run the following command and select your coding agent in the installer.
 npx skills add mikhail-fedosenko/pr-approver --skill confirm-pr --global
 ```
 
-Ask your agent to request an approval for a PR. The
+When discussing a PR, tell your agent “approve that PR” or “подтверди ПР”.
+You can also include a PR link or ask about the current branch. The
 [confirm-pr skill](skills/confirm-pr/SKILL.md) checks existing reviews, uses the
-CLI and verifies the result on GitHub. Give it a PR link or ask about the
-current branch.
+CLI and verifies the result on GitHub.
 
 With the CLI installed, the skill never uses Slack MCP. If the CLI is missing, the skill can post from your Slack
 account using Slack MCP.

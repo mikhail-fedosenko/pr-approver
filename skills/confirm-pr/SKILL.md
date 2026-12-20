@@ -1,12 +1,12 @@
 ---
 name: confirm-pr
-description: "Request a pull request approval (подтверди PR), including a missing approval when the user's explicit merge instructions require one."
+description: 'Request a GitHub pull request approval for instructions like "approve that PR", "подтверди ПР" or "подтверди PR". Also use when an explicitly requested merge needs a missing approval. Exclude code review alone and quoted examples.'
 ---
 
 # Confirm a pull request
 
 1. Check that the user authorized this approval. A code review request, a quotation or an edit to this skill does not authorize approval. Merging requires separate authorization.
-2. Use the supplied GitHub PR URL. For a current-branch request, use Git remotes and GitHub PR tools to find the open PR for that branch. Confirm the canonical URL and base repository (owner and name) on GitHub, including for forks. Ask for the PR link if the target is ambiguous. Stop for a draft, closed PR or unsupported repository.
+2. Use the supplied GitHub PR URL or the single PR clearly under discussion, even if another branch is checked out. For a current-branch request or when there is no other context, use Git remotes and GitHub PR tools to find the branch’s open PR. Ask for the link if the target is missing or ambiguous. Confirm the canonical URL and base repository (owner and name) on GitHub, including for forks. Stop for a draft, closed PR or unsupported repository.
 3. Check reviews on the current commit. If it already has a valid approval, report it and stop.
 4. Use the [CLI](#cli) whenever installed. Look for `pr-approver` on PATH and in `${PR_APPROVER_INSTALL_DIR:-$HOME/.local/bin}`. Use its full path if necessary. Only use the [Slack fallback](#slack-fallback) when the CLI is absent and no request has been submitted. If the user prefers to [install the CLI](https://github.com/mikhail-fedosenko/pr-approver#install-the-cli), resume here after installation.
 5. After either path, verify the reviewer and approved commit against the current GitHub head. Report missing, stale or unsuccessful approval.
