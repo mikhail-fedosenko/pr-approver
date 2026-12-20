@@ -4,8 +4,10 @@ Request a GitHub pull request approval from your terminal or coding agent.
 PR Approver selects an eligible reviewer, submits the review under that
 reviewer’s GitHub account and posts the result in Slack.
 
-The CLI and skill are public. To request an approval, you need a supported
+To request an approval, you need a supported
 repository and membership in your team’s private Slack channel.
+
+To let other channel members request approvals under your GitHub identity - join the reviewer pool.
 
 ## Install the CLI
 
@@ -50,10 +52,9 @@ npx skills add mikhail-fedosenko/pr-approver --skill confirm-pr --global
 Ask your agent to request an approval for a PR. The
 [confirm-pr skill](skills/confirm-pr/SKILL.md) checks existing reviews, uses the
 CLI and verifies the result on GitHub. Give it a PR link or ask about the
-current branch. The agent can identify the repository from Git and GitHub.
+current branch.
 
-With the CLI installed, the skill never uses Slack MCP, even if sign-in or a
-request fails. If the CLI is missing, the skill can post from your Slack
+With the CLI installed, the skill never uses Slack MCP. If the CLI is missing, the skill can post from your Slack
 account using Slack MCP.
 
 ## Request an approval
@@ -64,9 +65,7 @@ pr-approver approve 'repo-name#123'
 
 You can also pass the full GitHub PR URL.
 
-For each new approval, the bot posts the requester, reviewer and commit
-under its own name in Slack. If the connection drops, run
-`pr-approver status <request-id> --json` and check GitHub before retrying.
+For each new approval, the bot posts an info message in Slack.
 
 ## Manage access
 
