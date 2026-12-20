@@ -54,9 +54,7 @@ current branch. The agent can identify the repository from Git and GitHub.
 
 With the CLI installed, the skill never uses Slack MCP, even if sign-in or a
 request fails. If the CLI is missing, the skill can post from your Slack
-account using Slack MCP. It uses a configured channel or looks for a unique
-private `#pr-approver` channel. If it cannot identify the destination, it asks
-for the channel link. Slack may send you thread notifications on this path.
+account using Slack MCP.
 
 ## Request an approval
 
@@ -64,10 +62,7 @@ for the channel link. Slack may send you thread notifications on this path.
 pr-approver approve 'repo-name#123'
 ```
 
-You can also pass the full GitHub PR URL. The CLI and the skill request
-approval for the current PR head when the server processes the request.
-To pin a commit manually, pass `--head <full-sha>`. Use `--json` for
-machine-readable output.
+You can also pass the full GitHub PR URL.
 
 For each new approval, the bot posts the requester, reviewer and commit
 under its own name in Slack. If the connection drops, run
