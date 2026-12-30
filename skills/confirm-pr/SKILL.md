@@ -7,9 +7,9 @@ description: 'Request a GitHub pull request approval for instructions like "appr
 
 1. Check that the user authorized this approval. A code review request, a quotation or an edit to this skill does not authorize approval. Merging requires separate authorization.
 2. Use the supplied GitHub PR URL or the single PR clearly under discussion, even if another branch is checked out. For a current-branch request or when there is no other context, use Git remotes and GitHub PR tools to find the branch’s open PR. Ask for the link if the target is missing or ambiguous. Confirm the canonical URL and base repository (owner and name) on GitHub, including for forks. Stop for a draft, closed PR or unsupported repository.
-3. Check reviews on the current commit. If it already has a valid approval, report it and stop.
+3. Check the PR's review history across all commits. Once the PR has been approved, report the existing approval and stop this skill. Never request another approval for the same PR, even after new pushes, rebases or CI fixes. If GitHub still blocks the merge on review requirements, report the blocker.
 4. Use the [CLI](#cli) whenever installed. Look for `pr-approver` on PATH and in `${PR_APPROVER_INSTALL_DIR:-$HOME/.local/bin}`. Use its full path if necessary. Only use the [Slack fallback](#slack-fallback) when the CLI is absent and no request has been submitted. If the user prefers to [install the CLI](https://github.com/mikhail-fedosenko/pr-approver#install-the-cli), resume here after installation.
-5. After either path, verify the reviewer and approved commit against the current GitHub head. Report missing, stale or unsuccessful approval.
+5. After either path, verify the approval and reviewer on the PR. A change to the head SHA does not invalidate this check. Report a missing or unsuccessful approval.
 
 ## CLI
 
